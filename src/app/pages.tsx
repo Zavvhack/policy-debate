@@ -11,6 +11,8 @@ import { TopicalityPage } from '../features/topicality/Topicality';
 import { CxPrepPage } from '../features/cxprep/CxPrep';
 import { PracticePage } from '../features/practice/Practice';
 import { ScoutingPage } from '../features/scouting/Scouting';
+import { SpeedDrillPage } from '../features/practice/SpeedDrill';
+import { TournamentPage } from '../features/tournament/Tournament';
 
 export interface PrepPage {
   path: string;
@@ -27,7 +29,9 @@ export const PREP_PAGES: PrepPage[] = [
   { path: '/topicality', label: 'Topicality', render: (parts) => <TopicalityPage parts={parts} /> },
   { path: '/cx', label: 'CX questions', render: () => <CxPrepPage />, aiOnly: true },
   { path: '/practice', label: 'Rebuttal practice', render: (parts) => <PracticePage roundId={parts[1]} /> },
+  { path: '/speed', label: 'Speed drills', render: () => <SpeedDrillPage /> },
   { path: '/scouting', label: 'Scouting', render: (parts) => <ScoutingPage parts={parts} /> },
+  { path: '/tournament', label: 'Tournament tools', render: () => <TournamentPage /> },
 ];
 
 export function renderPrepPage(parts: string[]): ComponentChildren | null {

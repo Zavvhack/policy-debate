@@ -11,6 +11,7 @@ This file is kept up to date after every stage, so a new session can pick up whe
 | 2 | Library, card cutter, PDF/.docx/web import, .docx export/import, Google Docs copy, speech doc view | Done |
 | 3 | AI prep tools: card cutting, blocks and templates, Topicality center, CX prep, rebuttal practice, scouting | Done |
 | 4 | Desktop app (Tauri), release workflow, README, self-review | Done; see "Not verified" for what still needs a real-world check |
+| 5 | Prep extras: suggest highlighting, weak spots, speed drills, break calculator and bracket, paradigm reader, free evidence links, opt-in Tabroom list | Done. Unit and e2e tests for each. The Tabroom parser was checked against the live page (257 tournaments read); the desktop fetch itself was not run in a built desktop app |
 
 ## Pre-launch review for 1.0.0
 
@@ -200,9 +201,12 @@ Each is easy to change later.
 17. **AI models:** Claude Haiku 5.5 for formatting and Claude Opus 5.5 for strategy by default; both can be changed in Settings.
 18. **AI cutting is word-level only.** AI cannot highlight part of a word; you can, by hand, and the app warns when you do.
 19. **Topics:** cards, blocks and T files belong to a topic; templates and judges are shared across topics.
-20. **Scouting never reads from Tabroom or openCaselist.** It links out. Tabroom has no public API.
+20. **Scouting never reads from openCaselist.** It reads Tabroom only through the opt-in feature in decision 23. Tabroom has no public API.
 21. **Browser API key:** kept for the tab only unless you tick "Remember".
 22. **The branch was merged with `main`** (not rebased) after pull request #1 was merged, because rewriting pushed history was blocked.
+23. **Online features are opt-in (owner's decision, December 2026).** Settings → Online features, all off by default; each reads public pages from one named site, only when its button is pressed, and sends nothing of the user's. The first is the Tabroom upcoming list (desktop only): one page per Refresh, one tournament's events page per "Has policy?".
+24. **Evidence is not bundled or downloaded by the app.** "Import many files" links to free policy sources; debaters download the files and import them.
+25. **Re-highlighting and weak spots use no AI.** They are word-scoring rules in `src/core/cards/rehighlight.ts`, return marks only, and are undoable.
 
 ## Things only the owner can do
 

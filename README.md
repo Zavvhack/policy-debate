@@ -18,6 +18,11 @@ A free app for policy debaters: **flow, time, and read your files during a round
 - **Card cutter.** Paste an article or open a PDF or Word file, mark what you will read, and save it as a card in standard format. The card's words are copied from the source and can never be changed.
 - **Library.** Search everything you have cut. Bring in a whole camp library at once (a `.zip` or folder of Verbatim files) with **Import many files**. Export to Word (works with Verbatim) or copy into Google Docs.
 - **Blocks and templates**, **topicality** shells and answers, timed **rebuttal practice**, and **scouting** notes.
+- **Re-highlight and weak spots.** On any card, **Suggest highlighting** proposes underlining and highlighting (read less, normal or more) and **Undo** puts yours back; only the highlighting changes, never the words. **Weak spots** lists the hedges in a card ("may", "however", "some experts argue") and whether your highlighting skips them, so you are ready for them in cross-ex. Both work without AI.
+- **Speed drills.** Read a card's highlighted words against an optional pacer (pen drill, backwards, breathing and more), and track your words per minute.
+- **Tournament tools.** Will a 4-2 break? The break calculator plays the tournament thousands of times and shows the chance for every record. Paste the teams that broke to see the seeded elimination bracket. Optionally (off by default, desktop app) list upcoming tournaments from Tabroom and check which have policy.
+- **Paradigm reader.** In **Scouting → Judges**, paste a judge's paradigm to see what it says about speed, T, kritiks, counterplans, theory and tech vs. truth, with their own sentences quoted.
+- **Free evidence.** **Import many files** lists free places to get policy files (openCaselist Open Evidence, urban debate league core files). Download a camp's `.zip` and import it as it is.
 
 **The rule the app is built around: no AI during a round, ever.** Starting a round switches every AI feature off inside the code, not just on screen, and shows a "Round Mode — AI off" banner until you end the round.
 
@@ -175,9 +180,10 @@ If you choose to use it:
 
 - **Everything you make stays on your computer.** Flows, cards, blocks, notes and settings are saved on your device and nowhere else.
 - **There is no account, no server, and no tracking.** The app does not collect or send any information about you or how you use it.
-- **The only time anything leaves your computer** is when you choose to: an AI request you start goes to Anthropic (the article text or notes for that request, under your own key and [Anthropic's privacy policy](https://www.anthropic.com/legal/privacy)), and the desktop app fetches a web page when you give it an address.
+- **The only time anything leaves your computer** is when you choose to: an AI request you start goes to Anthropic (the article text or notes for that request, under your own key and [Anthropic's privacy policy](https://www.anthropic.com/legal/privacy)), the desktop app fetches a web page when you give it an address, and the optional online features below.
+- **Online features are off until you turn them on** in **Settings → Online features**. Today there is one: **Tabroom upcoming tournaments** (desktop app only). When it is on, pressing **Load from Tabroom** reads tabroom.com's public tournament list, and **Has policy?** reads that one tournament's events page. No login, nothing about you is sent, and nothing happens until you press the button.
 - **Your API key**, if you add one, is kept in your computer's keychain (desktop app) or in your browser (browser version). It is sent only to Anthropic.
-- **Scouting notes** are your own typed notes. The app does not read from Tabroom or openCaselist; it only links to them.
+- **Scouting notes** are your own typed notes. The app does not read from openCaselist, and reads Tabroom only through the optional feature above; otherwise it links to them.
 
 Because your work lives only on your computer, **backups are up to you**: **Settings → Backup → Download a backup file**.
 

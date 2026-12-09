@@ -6,7 +6,8 @@ import { searchItems } from '../../core/search';
 import { activeTopic, db } from '../../data/store';
 import type { CardSide } from '../../data/schema';
 import { navigate } from '../../app/router';
-import { confirmDialog, openDialog, Segmented, Select, TextInput, toast, Field, useDebounced } from '../../ui/kit';
+import { confirmDialog, ExternalLink, openDialog, Segmented, Select, TextInput, toast, Field, useDebounced } from '../../ui/kit';
+import { FREE_EVIDENCE } from '../../core/evidence/sources';
 import { collectFiles, importedPacks, importMany, removeImportedLibrary, type BulkProgress, type BulkResult } from './bulkImport';
 import { blockSearchFields, blockTitle, tFileSearchFields, tFileSide, tFileTitle } from '../blocks/blockService';
 import { CardEditor } from '../cards/CardView';
@@ -172,6 +173,17 @@ function openBulkImport(): void {
                     <input type="file" class="sr-only" {...{ webkitdirectory: '' }} multiple onChange={start} data-testid="bulk-folder" />
                   </label>
                 </div>
+                <details class="evidence-sources">
+                  <summary>Where to get free policy evidence</summary>
+                  <ul>
+                    {FREE_EVIDENCE.map((s) => (
+                      <li key={s.url}>
+                        <ExternalLink href={s.url}>{s.name}</ExternalLink> <span class="muted">— {s.what}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p class="field-hint">Download the files, then pick the .zip or the folder here. The app never downloads evidence by itself.</p>
+                </details>
                 {packCards > 0 && (
                   <p class="muted">
                     Already imported: {plural(packs.size, 'file')}, {plural(packCards, 'card')}.{' '}

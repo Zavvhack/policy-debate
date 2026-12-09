@@ -3,7 +3,7 @@
 // Topics are DATA: this file only provides the first one. Add next year's in
 // the app (Settings -> Topics); nothing in the code depends on the wording.
 
-import type { Settings, Topic } from '../../data/schema';
+import { SPEED_LOG_MAX, type Settings, type Topic } from '../../data/schema';
 import { DEFAULT_FORMAT_ID } from './formats';
 
 export const DEFAULT_TOPIC_ID = 'topic-2026-27-nhi';
@@ -109,6 +109,8 @@ export function defaultSettings(): Settings {
     },
     seenWelcome: false,
     backup: { lastFileExportAt: 0 },
+    speed: { log: [], targetWpm: 300 },
+    online: { tabroom: false },
   };
 }
 
@@ -132,6 +134,8 @@ export function mergeSettings(saved: unknown): Settings {
   const flow = pick(base.flow, s.flow);
   const ai = pick(base.ai, s.ai);
   const backup = pick(base.backup, s.backup);
+  const speed = pick(base.speed, s.speed);
+  const online = pick(base.online, s.online);
   return {
     ...base,
     ...s,
@@ -178,5 +182,14 @@ export function mergeSettings(saved: unknown): Settings {
     },
     seenWelcome: flag(s.seenWelcome, base.seenWelcome),
     backup: { ...backup, lastFileExportAt: number(backup.lastFileExportAt, 0, 0, Number.MAX_SAFE_INTEGER) },
+    speed: {
+      targetWpm: number(speed.targetWpm, base.speed.targetWpm, 60, 600),
+      log: (Array.isArray(speed.log) ? speed.log : [])
+        .filter((r) => r && typeof r === 'object' && [r.at, r.words, r.seconds, r.wpm].every((n) => typeof n === 'number' && Number.isFinite(n) && n >= 0))
+        .map((r) => ({ at: r.at, words: r.words, seconds: r.seconds, wpm: r.wpm, style: text(r.style, 'plain') }))
+        .slice(-SPEED_LOG_MAX),
+    },
+    // Online features are only on if the saved value is exactly `true`.
+    online: { tabroom: online.tabroom === true },
   };
 }

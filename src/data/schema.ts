@@ -383,7 +383,34 @@ export interface Settings {
     /** When you last saved a backup FILE (not the automatic in-app snapshots). */
     lastFileExportAt: number;
   };
+  /** Speed drill results, newest last (at most SPEED_LOG_MAX). */
+  speed: {
+    log: SpeedResult[];
+    /** Target words per minute for the pacer. */
+    targetWpm: number;
+  };
+  /**
+   * Online features. Every one is OFF until the debater turns it on in Settings,
+   * and each only talks to the one site it names.
+   */
+  online: {
+    /** Show upcoming policy tournaments from Tabroom.com (desktop app only). */
+    tabroom: boolean;
+  };
 }
+
+/** One timed speed drill. */
+export interface SpeedResult {
+  at: number;
+  /** Words read aloud. */
+  words: number;
+  seconds: number;
+  wpm: number;
+  /** Which drill style, e.g. "plain", "pen", "backwards". */
+  style: string;
+}
+
+export const SPEED_LOG_MAX = 200;
 
 /** The Round Mode lock, as saved. See src/ai/lock.ts. */
 export interface LockDoc {

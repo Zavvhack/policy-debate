@@ -40,6 +40,7 @@ const SECTIONS: Section[] = [
   ...EXTRA_SETTINGS,
   { id: 'timers', label: 'Timers', render: () => <Timers /> },
   { id: 'flow', label: 'Flowing', render: () => <Flowing /> },
+  { id: 'online', label: 'Online features', render: () => <Online /> },
   { id: 'backup', label: 'Backup & restore', render: () => <Backup /> },
   { id: 'about', label: 'About', render: () => <About /> },
 ];
@@ -332,6 +333,31 @@ function Timers() {
 }
 
 // ---------------------------------------------------------------------------
+
+/** Every online feature is off until switched on here. */
+function Online() {
+  const o = settings.value.online;
+  return (
+    <section class="card form-grid">
+      <h2>Online features</h2>
+      <p class="muted">
+        The app works fully offline. These optional features read public pages from one named site each. They are off until you turn them on, they only connect when you press their
+        button, and they never send your cards, flows or notes anywhere.
+      </p>
+      <Toggle
+        checked={o.tabroom}
+        onChange={(tabroom) => updateSettings((s) => ({ ...s, online: { ...s.online, tabroom } }))}
+        label="Tabroom: upcoming tournaments"
+        hint={
+          <>
+            Adds a list of upcoming tournaments to <a class="link" href="#/tournament">Tournament tools</a>. It reads tabroom.com's public tournament list when you press “Load from
+            Tabroom”, and a tournament's events page when you press “Has policy?”. No login. Desktop app only.
+          </>
+        }
+      />
+    </section>
+  );
+}
 
 function Flowing() {
   const f = settings.value.flow;

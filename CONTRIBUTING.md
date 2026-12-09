@@ -13,7 +13,7 @@ Thanks for wanting to help. You do not need to be a programmer to contribute.
 
 1. **No AI during a round, ever.** Nothing under `src/features/round/` may reach the AI client, and only `src/ai/client.ts` may contact the AI service. Tests enforce both.
 2. **Evidence is never reworded.** A card's text comes from its source and must match it exactly. AI may only mark spans of the original text. There is deliberately no way to edit a card's body.
-3. **Nothing leaves the computer** except AI requests the user starts (to `api.anthropic.com` only) and, in the desktop app, pages the user asks it to fetch. No analytics, no accounts, no server.
+3. **Nothing leaves the computer** except AI requests the user starts (to `api.anthropic.com` only), in the desktop app pages the user asks it to fetch, and the opt-in online features listed in **Settings → Online features**. Each of those is off by default, reads public pages from one named site, connects only when the user presses its button, and never sends the user's cards, flows or notes. No analytics, no accounts, no server.
 
 A change that weakens any of these will not be merged, however useful it is otherwise.
 
@@ -33,7 +33,8 @@ A change that weakens any of these will not be merged, however useful it is othe
 
 ## Please do not
 
-- Add scraping of Tabroom or openCaselist. The app links to them and nothing more.
+- Add automatic or bulk reading of Tabroom or openCaselist. The only exception is the opt-in Tabroom list (`src/core/tabroom/upcoming.ts`): one public page when the user presses Refresh, and one tournament's events page when they ask. Keep it that small.
+- Add evidence downloads to the app. It links to free sources; debaters download files themselves and import them.
 - Add anything that phones home, or a dependency that does.
 - Paste real evidence files, real names of students, or API keys into issues, tests or screenshots. Test data should be made up.
 

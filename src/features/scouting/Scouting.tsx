@@ -4,13 +4,14 @@
 // Tabroom but never reads from them automatically: Tabroom has no public API,
 // and scraping either site would be unfair to the people who run them.
 
-import { useState } from 'preact/hooks';
+import { useMemo, useState } from 'preact/hooks';
 import { newId, now } from '../../core/ids';
+import { paradigmToText, readParadigm, type ParadigmPoint } from '../../core/scouting/paradigm';
 import { searchItems } from '../../core/search';
 import { activeTopic, db } from '../../data/store';
 import type { Round, ScoutDoc, ScoutJudge, ScoutTeam, ScoutTournament } from '../../data/schema';
 import { navigate } from '../../app/router';
-import { confirmDialog, ExternalLink, Field, Segmented, TextArea, TextInput } from '../../ui/kit';
+import { confirmDialog, ExternalLink, Field, Segmented, TextArea, TextInput, toast } from '../../ui/kit';
 
 type Kind = ScoutDoc['type'];
 
@@ -107,6 +108,43 @@ function TeamForm({ doc }: { doc: ScoutTeam }) {
   );
 }
 
+const LEAN_CLASS: Record<ParadigmPoint['lean'], string> = { positive: 'pill-good', negative: 'pill-bad', mixed: '' };
+
+/** Paste a paradigm, see what it says about each policy staple. The pasted text is not saved. */
+function ParadigmReader({ onAdd }: { onAdd: (lines: string) => void }) {
+  const [text, setText] = useState('');
+  const points = useMemo(() => readParadigm(text), [text]);
+  return (
+    <details class="paradigm-reader">
+      <summary>Read a paradigm</summary>
+      <p class="field-hint">Copy the judge's paradigm from Tabroom and paste it here. The app picks out what they say about speed, T, kritiks, counterplans, theory and more. It only counts words, so read their sentences too.</p>
+      <TextArea rows={5} value={text} onChange={setText} ariaLabel="Paradigm text" placeholder="Paste the paradigm…" />
+      {text.trim() && !points.length && <p class="muted">Nothing about the usual policy topics was found.</p>}
+      {points.length > 0 && (
+        <>
+          <ul class="paradigm-points">
+            {points.map((p) => (
+              <li key={p.topic}>
+                <strong>{p.topic}</strong> <span class={`pill ${LEAN_CLASS[p.lean]}`}>{p.summary}</span>
+                <ul>
+                  {p.quotes.map((q) => (
+                    <li key={q} class="muted">
+                      “{q}”
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+          <button class="btn" onClick={() => (onAdd(paradigmToText(points)), toast('Added to Preferences.', { kind: 'success' }))}>
+            Add this summary to Preferences
+          </button>
+        </>
+      )}
+    </details>
+  );
+}
+
 function JudgeForm({ doc }: { doc: ScoutJudge }) {
   const save = (patch: Partial<ScoutJudge>) => db.scouting.put({ ...doc, ...patch }, 250);
   return (
@@ -115,6 +153,7 @@ function JudgeForm({ doc }: { doc: ScoutJudge }) {
         <TextInput value={doc.name} onChange={(name) => save({ name })} />
       </Field>
       <LinkField label="Paradigm on Tabroom" value={doc.paradigmUrl} onChange={(paradigmUrl) => save({ paradigmUrl })} hint="Judges post their philosophies on tabroom.com under Paradigms. Paste the address of theirs." linkText="Open" />
+      <ParadigmReader onAdd={(lines) => save({ preferences: [doc.preferences.trim(), lines].filter(Boolean).join('\n') })} />
       <Field label="Preferences" hint="Your summary of their paradigm: speed, topicality, kritiks, theory, what they say they vote on.">
         <TextArea rows={5} value={doc.preferences} onChange={(preferences) => save({ preferences })} />
       </Field>

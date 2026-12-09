@@ -14,13 +14,14 @@
 import type { CSSProperties } from 'preact';
 import { useMemo, useRef, useState } from 'preact/hooks';
 import { CITE_FIELD_LABEL, formatCite } from '../../core/cards/cite';
-import { cardStats, cycleWord, parseTagMarkup, setLevel, tagToMarkup, toParagraphs } from '../../core/cards/text';
+import { cardStats, cycleWord, parseTagMarkup, setLevel, tagText, tagToMarkup, toParagraphs } from '../../core/cards/text';
+import { suggestMarks, weakSpots, type Density } from '../../core/cards/rehighlight';
 import { lintHighlights } from '../../core/cards/verify';
 import type { Side } from '../../core/debate/formats';
 import { highlightHex } from '../../core/docx/write';
 import { settings } from '../../data/store';
 import type { Card, Cite, Level, Mark } from '../../data/schema';
-import { Field, Segmented, TextInput } from '../../ui/kit';
+import { Field, Segmented, Select, TextInput, toast } from '../../ui/kit';
 import { checkCard, highlightSide, parseLabels } from './cardService';
 
 /** The read-only formatted card. Used everywhere a card is shown, including Round Mode. */
@@ -123,6 +124,9 @@ export function CardEditor({ card, onChange, actions, detailsOpen }: EditorProps
   const lint = useMemo(() => lintHighlights(card.text, card.marks), [card.text, card.marks]);
   const stats = useMemo(() => cardStats(card.text, card.marks), [card.text, card.marks]);
   const paragraphs = useMemo(() => toParagraphs(card.text, card.marks), [card.text, card.marks]);
+  const [density, setDensity] = useState<Density>('normal');
+  const [showWeak, setShowWeak] = useState(false);
+  const weak = useMemo(() => (showWeak ? weakSpots(card.text, card.marks) : []), [showWeak, card.text, card.marks]);
 
   const setMarks = (marks: Mark[]) => {
     undo.current.push(card.marks);
@@ -266,6 +270,50 @@ export function CardEditor({ card, onChange, actions, detailsOpen }: EditorProps
           </button>
           <span class="field-hint">Click a word to step it up a level, or select text and press a button.</span>
         </div>
+
+        <div class="hl-tools hl-suggest" role="toolbar" aria-label="Re-highlight">
+          <button
+            class="btn"
+            title="Underline the strongest sentences and highlight their key words. Only the highlighting changes; Undo puts it back."
+            onClick={() => {
+              setMarks(suggestMarks(card.text, { density, focus: tagText(card.tag) }));
+              toast('New highlighting suggested. Read the card and fix it; Undo puts the old one back.');
+            }}
+          >
+            Suggest highlighting
+          </button>
+          <Select
+            ariaLabel="How much to read"
+            value={density}
+            onChange={setDensity}
+            options={[
+              { value: 'light', label: 'Read less' },
+              { value: 'normal', label: 'Normal' },
+              { value: 'heavy', label: 'Read more' },
+            ]}
+          />
+          <button class={`btn ${showWeak ? 'is-on' : ''}`} aria-expanded={showWeak} onClick={() => setShowWeak(!showWeak)} title="Hedges and contrasts in this card: the first things to ask about in cross-ex">
+            Weak spots
+          </button>
+        </div>
+        {showWeak && (
+          <div class="weak-spots" role="region" aria-label="Weak spots">
+            {weak.length ? (
+              <>
+                <p class="field-hint">Hedges, contrasts and limits in this card. "Not read" means the highlighting skips it: be ready for it in cross-ex.</p>
+                <ul>
+                  {weak.map((w) => (
+                    <li key={w.s}>
+                      {w.unread && <span class="pill pill-warn">Not read</span>} {w.sentence} <span class="muted">({w.hedges.join(', ')})</span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <p class="field-hint">No hedges or contrasts found: this card states its claim strongly.</p>
+            )}
+          </div>
+        )}
 
         <div class="ev-body ev-body-edit" ref={bodyRef} tabIndex={0} onClick={onBodyClick} onKeyDown={onBodyKey} aria-label="Card text. Select words and press U, H, E or N to change the highlighting.">
           {paragraphs.map((para, i) => (
