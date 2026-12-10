@@ -184,8 +184,26 @@ export function FlowView({ sheet, onChange, reachedSpeech, abbreviations, dropHi
 
   // "Latest value" boxes, so the handlers below can stay the same function between
   // re-draws (which is what lets CellView skip re-drawing untouched cells).
-  const live = useRef({ sheet, layout, abbreviations, linkFrom, readOnly, onChange });
-  live.current = { sheet, layout, abbreviations, linkFrom, readOnly, onChange };
+  // Every sheet this view has handed out. A sheet arriving that is not one of
+  // them was changed from outside (by a partner, with live partner flow); then
+  // Undo must not roll back the partner's edits, so the history starts fresh.
+  // Checked here, as the sheet arrives, not in an effect: effects run a frame
+  // late, by which time fast typing has already handed out newer sheets.
+  const emitted = useRef(new WeakSet<FlowSheet>());
+  const lastSheet = useRef(sheet);
+  if (sheet !== lastSheet.current) {
+    if (sheet.id === lastSheet.current.id && !emitted.current.has(sheet)) {
+      undoStack.current = [];
+      redoStack.current = [];
+    }
+    lastSheet.current = sheet;
+  }
+  const emit = (next: FlowSheet) => {
+    emitted.current.add(next);
+    onChange(next);
+  };
+  const live = useRef({ sheet, layout, abbreviations, linkFrom, readOnly, onChange: emit });
+  live.current = { sheet, layout, abbreviations, linkFrom, readOnly, onChange: emit };
 
   // A different sheet: forget cursor, link mode and undo history.
   useEffect(() => {

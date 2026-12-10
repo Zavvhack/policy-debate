@@ -110,7 +110,7 @@ export function defaultSettings(): Settings {
     seenWelcome: false,
     backup: { lastFileExportAt: 0 },
     speed: { log: [], targetWpm: 300 },
-    online: { tabroom: false },
+    online: { tabroom: false, partnerFlow: false, partnerStun: true },
   };
 }
 
@@ -190,6 +190,6 @@ export function mergeSettings(saved: unknown): Settings {
         .slice(-SPEED_LOG_MAX),
     },
     // Online features are only on if the saved value is exactly `true`.
-    online: { tabroom: online.tabroom === true },
+    online: { tabroom: online.tabroom === true, partnerFlow: online.partnerFlow === true, partnerStun: online.partnerStun !== false },
   };
 }

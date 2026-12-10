@@ -396,6 +396,10 @@ export interface Settings {
   online: {
     /** Show upcoming policy tournaments from Tabroom.com (desktop app only). */
     tabroom: boolean;
+    /** Live partner flow: share the flow with your partner's computer during a round. */
+    partnerFlow: boolean;
+    /** Let partner flow ask a public STUN server for this computer's internet address, so it works across networks. */
+    partnerStun: boolean;
   };
 }
 

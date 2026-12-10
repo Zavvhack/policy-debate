@@ -12,6 +12,7 @@ A free app for policy debaters: **flow, time, and read your files during a round
 - **Timers** for every speech, each cross-examination, and both teams' prep, with a warning before time runs out and a full-screen clock.
 - **Your files:** the cards, blocks and topicality files you prepared, ready to read or collect into a speech doc.
 - **CX notes** and your own scouting notes on the opponent and judge.
+- **Live partner flow (optional).** Swap two codes with your partner and both computers show the same flow, live. The apps connect directly, with no account and no server. Off until you turn it on in **Settings → Online features**.
 
 **Before a round**
 
@@ -181,7 +182,9 @@ If you choose to use it:
 - **Everything you make stays on your computer.** Flows, cards, blocks, notes and settings are saved on your device and nowhere else.
 - **There is no account, no server, and no tracking.** The app does not collect or send any information about you or how you use it.
 - **The only time anything leaves your computer** is when you choose to: an AI request you start goes to Anthropic (the article text or notes for that request, under your own key and [Anthropic's privacy policy](https://www.anthropic.com/legal/privacy)), the desktop app fetches a web page when you give it an address, and the optional online features below.
-- **Online features are off until you turn them on** in **Settings → Online features**. Today there is one: **Tabroom upcoming tournaments** (desktop app only). When it is on, pressing **Load from Tabroom** reads tabroom.com's public tournament list, and **Has policy?** reads that one tournament's events page. No login, nothing about you is sent, and nothing happens until you press the button.
+- **Online features are off until you turn them on** in **Settings → Online features**. There are two:
+  - **Tabroom upcoming tournaments** (desktop app only). Pressing **Load from Tabroom** reads tabroom.com's public tournament list, and **Has policy?** reads that one tournament's events page. No login, nothing about you is sent, and nothing happens until you press the button.
+  - **Live partner flow.** After you and your partner swap two codes, your apps connect directly to each other and share the round's flow sheets, and nothing else: not timers, CX notes, cards, files or settings. There is no server in between. To connect across different networks, each app asks Google's public STUN server for its own internet address (that request holds no flow, and you can switch it off to connect only on the same network). Sharing stops when you press **Stop sharing** or end the round.
 - **Your API key**, if you add one, is kept in your computer's keychain (desktop app) or in your browser (browser version). It is sent only to Anthropic.
 - **Scouting notes** are your own typed notes. The app does not read from openCaselist, and reads Tabroom only through the optional feature above; otherwise it links to them.
 

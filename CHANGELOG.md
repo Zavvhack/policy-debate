@@ -3,6 +3,17 @@
 What changed in each version, newest first. Versions are numbered `major.minor.patch`:
 a new first number means something you rely on changed, a new middle number means new features, and a new last number means fixes only.
 
+## 1.2.0
+
+- **Live partner flow (optional, off until you turn it on).** In **Settings → Online features**, switch on **Live partner flow**, and a **Partner** button appears in Round Mode. One partner presses **Invite my partner** and sends the code (by text message, anything); the other presses **Join my partner**, pastes it and sends back a reply code. From then on both computers show the same flow, live: every sheet and cell, and either of you can write anywhere. The two apps connect directly to each other, with no server and no account. Only the flow is shared (not timers, CX notes, cards or files), everything your partner's app sends is checked before it reaches your flow, and ending the round disconnects. If you are on different networks, the apps ask Google's public STUN server for their internet addresses (you can turn that off to connect only on the same network). Check your league's rules on electronics in rounds.
+- **Suggest highlighting** on every card (read less, normal or more), without AI. Only the highlighting changes, never the words, and **Undo** puts yours back.
+- **Weak spots** on every card: the hedges and contrasts in it ("may", "however", "some experts argue") and whether your highlighting skips them, so you are ready for them in cross-ex.
+- **Speed drills:** read a card's highlighted words against an optional pacer, in six drill styles (pen drill, backwards, breathing and more), and track your words per minute.
+- **Tournament tools:** the chance each prelim record breaks (the app plays the tournament thousands of times), and a seeded elimination bracket from the teams that broke.
+- **Upcoming tournaments from Tabroom (optional, desktop app):** off until you turn it on. Loads Tabroom's public list when you press the button, and checks which tournaments have policy.
+- **Paradigm reader** in **Scouting → Judges:** paste a paradigm to see what it says about speed, T, kritiks, counterplans, theory and tech vs. truth, with the judge's own sentences quoted.
+- **Free evidence links** in **Import many files**: where to get free policy files (openCaselist Open Evidence, urban debate league core files).
+
 ## 1.1.0
 
 - **Import many files at once.** On the Library page, **Import many files…** takes a `.zip`, a whole folder, or lots of `.docx` files in one go. A file named like `Econ DA - Neg - DDI 2026.docx` gets its side from the name (Aff, Neg, or General for both), and the argument and its folder become labels you can filter by. Files already imported are skipped, so it is safe to run again, and **Remove them…** in the same window takes an import back out.

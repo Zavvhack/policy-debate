@@ -40,6 +40,11 @@ describe('settings for new features', () => {
     expect(mergeSettings({ online: { tabroom: 'yes' } }).online.tabroom).toBe(false);
     expect(mergeSettings({ online: { tabroom: true } }).online.tabroom).toBe(true);
     expect(mergeSettings({}).online.tabroom).toBe(false);
+    expect(defaultSettings().online.partnerFlow).toBe(false);
+    expect(mergeSettings({ online: { partnerFlow: 1 } }).online.partnerFlow).toBe(false);
+    expect(mergeSettings({ online: { partnerFlow: true } }).online.partnerFlow).toBe(true);
+    expect(mergeSettings({}).online.partnerStun).toBe(true);
+    expect(mergeSettings({ online: { partnerStun: false } }).online.partnerStun).toBe(false);
   });
 
   it('cleans the speed log and target', () => {

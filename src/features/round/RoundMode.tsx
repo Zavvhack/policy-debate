@@ -26,6 +26,8 @@ import { FlowView } from './FlowView';
 import { TimerBar } from './TimerBar';
 import { endRound } from './roundService';
 import { RoundDocs } from './RoundDocs';
+import { PartnerButton } from '../partner/PartnerPanel';
+import { connectFlow, localChanged, stopPartner } from '../partner/session';
 
 type Tab = 'flow' | 'docs' | 'cx';
 
@@ -162,7 +164,28 @@ export function RoundMode() {
     const next = change(cur);
     roundRef.current = next;
     db.rounds.put(next, delayMs);
+    // Live partner flow (if connected) sends the change on.
+    if (next.sheets !== cur.sheets) localChanged();
   }, []);
+
+  // Live partner flow: let the session read this round's sheets, and put the
+  // partner's changes in. Leaving Round Mode (or ending the round) disconnects.
+  useEffect(() => {
+    connectFlow({
+      get: () => roundRef.current?.sheets ?? [],
+      set: (sheets) => {
+        const cur = roundRef.current;
+        if (!cur) return;
+        const next = { ...cur, sheets };
+        roundRef.current = next;
+        db.rounds.put(next, 250);
+      },
+    });
+    return () => {
+      connectFlow(null);
+      stopPartner();
+    };
+  }, [roundId]);
 
   const onClock = useCallback((clock: RoundClock) => save((r) => ({ ...r, clock })), [save]);
   const toggleBig = useCallback(() => setBig((b) => !b), []);
@@ -333,6 +356,7 @@ export function RoundMode() {
                 </span>
               </div>
             )}
+            <PartnerButton />
             <button class="btn btn-quiet help-btn" onClick={() => openDialog((close) => <ShortcutHelp close={() => close()} />)} title="Keyboard shortcuts (Alt+/)">
               Keys
             </button>

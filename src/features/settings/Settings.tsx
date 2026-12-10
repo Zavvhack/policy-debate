@@ -355,6 +355,20 @@ function Online() {
           </>
         }
       />
+      <Toggle
+        checked={o.partnerFlow}
+        onChange={(partnerFlow) => updateSettings((s) => ({ ...s, online: { ...s.online, partnerFlow } }))}
+        label="Live partner flow"
+        hint="Adds a Partner button to Round Mode. You and your partner swap two codes (by text message), then both computers share this round's flow live: every sheet and cell, nothing else (no timers, CX notes, cards or files). The apps connect directly to each other; there is no server and no account. It connects only when you both press the buttons, and stops when the round ends. Check your league's rules on electronics in rounds."
+      />
+      {o.partnerFlow && (
+        <Toggle
+          checked={o.partnerStun}
+          onChange={(partnerStun) => updateSettings((s) => ({ ...s, online: { ...s.online, partnerStun } }))}
+          label="Connect across different networks (public STUN server)"
+          hint="To find each other when you are on different Wi-Fi networks or phone data, each app asks Google's public STUN server for its own internet address. That request contains no flow. Turn this off to connect only on the same network."
+        />
+      )}
     </section>
   );
 }
